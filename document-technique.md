@@ -1,10 +1,10 @@
 # SIEM Cloud-Native avec Azure Monitor et Microsoft Sentinel
 
-**Document technique de stage — Smartovate**
+**Document technique de stage — hakilox**
 
 > **Document de référence.** Son contenu est réparti dans des README spécialisés, à partir du [README principal](./README.md). Les fichiers sources cités plus bas ont été déplacés : `architecture.md` → `architecture/README.md`, `rbac.md` → `rbac/README.md`, `rule.md` → `detection/README.md`, `kql-guide.md` → `detection/kql-guide.md`, `workbook.md` → `workbooks/README.md`, `deployment-guide.md` → `infrastructure/deployment-guide.md`. Les diagrammes UML sont décrits dans `diagramme_uml/README.md` et les tests dans `test/README.md`.
 
-> Ce document réorganise uniquement le contenu de `smartovate/docs/`. Toute information absente de ce dossier est signalée par **[À compléter — information absente de /docs]**. Les sources de chaque chapitre sont récapitulées dans le tableau de traçabilité en fin de document.
+> Ce document réorganise uniquement le contenu de `hakilox/docs/`. Toute information absente de ce dossier est signalée par **[À compléter — information absente de /docs]**. Les sources de chaque chapitre sont récapitulées dans le tableau de traçabilité en fin de document.
 
 ## Sommaire
 
@@ -29,7 +29,7 @@
 
 ### 1.1 Contexte
 
-Smartovate est une entreprise spécialisée dans le conseil et l'accompagnement de ses clients pour la sécurisation de leurs infrastructures.
+hakilox est une entreprise spécialisée dans le conseil et l'accompagnement de ses clients pour la sécurisation de leurs infrastructures.
 
 ### 1.2 Problème
 
@@ -137,14 +137,14 @@ Le schéma de flux montre aussi les rôles suivants avec l'annotation portée su
 
 `assets/architecture_Azure.png` présente les ressources Azure. Ce fichier n'était référencé par aucun texte de `/docs`.
 
-![Vue des ressources Azure : Log Analytics workspace law-smartovate-badra-SIEM, solution SecurityInsights, deux Data Collection Rules (dcr-linux-Security, dcr-windows-Security), deux Azure Workbooks, deux machines virtuelles (siem-ub-serve, siem-ws-serve) avec disque, interface réseau, adresse IP publique, NSG et réseau virtuel, une ressource Bastion et une clé SSH](./assets/architecture_Azure.png)
+![Vue des ressources Azure : Log Analytics workspace law-hakilox-badra-SIEM, solution SecurityInsights, deux Data Collection Rules (dcr-linux-Security, dcr-windows-Security), deux Azure Workbooks, deux machines virtuelles (siem-ub-serve, siem-ws-serve) avec disque, interface réseau, adresse IP publique, NSG et réseau virtuel, une ressource Bastion et une clé SSH](./assets/architecture_Azure.png)
 
 Ressources visibles sur le schéma :
 
 | Type | Nom affiché |
 |---|---|
-| Log Analytics workspace | `law-smartovate-badra-SIEM` |
-| Solution | `SecurityInsights(law-smartovate-badra-siem)` |
+| Log Analytics workspace | `law-hakilox-badra-SIEM` |
+| Solution | `SecurityInsights(law-hakilox-badra-siem)` |
 | Data Collection Rules | `dcr-linux-Security`, `dcr-windows-Security` |
 | Azure Workbooks | deux ressources (identifiants de type GUID) |
 | Machines virtuelles | `siem-ub-serve`, `siem-ws-serve` |
@@ -162,7 +162,7 @@ Sur le schéma, les deux DCR, les deux Workbooks et la solution SecurityInsights
 ### 4.1 Log Analytics Workspace
 
 - Rôle : point central de stockage et d'analyse des journaux, interrogeable en KQL (§3.1).
-- Ressource visible sur le schéma de ressources : `law-smartovate-badra-SIEM` (§3.4).
+- Ressource visible sur le schéma de ressources : `law-hakilox-badra-SIEM` (§3.4).
 - Le diagramme de cas d'utilisation (Annexe D.1) prévoit : choix de la configuration (région, rétention 90 jours), application des tags de facturation, vérification des paramètres selon les exigences du projet.
 - Configuration réalisée (région, rétention, tags) : **[À compléter — information absente de /docs]**
 
@@ -375,7 +375,7 @@ Modèle de fiche de règle : Annexe A. Exemple complet du guide (échecs 4625 �
 
 ### 6.1 Objectif et contenu
 
-`workbook.md` est le guide technique du classeur Microsoft Sentinel de Smartovate. Il explique chaque requête et chaque paramètre interactif, et sert de référence (Epic 4 – US 4.2) et de modèle pour créer de nouvelles règles KQL. Il présente 17 requêtes réparties en 6 sections. Les requêtes complètes sont en Annexe B.
+`workbook.md` est le guide technique du classeur Microsoft Sentinel de hakilox. Il explique chaque requête et chaque paramètre interactif, et sert de référence (Epic 4 – US 4.2) et de modèle pour créer de nouvelles règles KQL. Il présente 17 requêtes réparties en 6 sections. Les requêtes complètes sont en Annexe B.
 
 Le schéma de ressources (§3.4) montre deux ressources Azure Workbook. Le titre et le contenu de chacune : **[À compléter — information absente de /docs]**.
 
@@ -387,7 +387,7 @@ Les paramètres sont substitués dans le texte des requêtes (entre `{ }`).
 
 | Paramètre | Rôle | Exemple |
 |---|---|---|
-| `Workspace` | Choisit le Log Analytics Workspace à interroger | `law-smartovate-siem-badra` |
+| `Workspace` | Choisit le Log Analytics Workspace à interroger | `law-hakilox-siem-badra` |
 | `TimeRange` | Fenêtre de temps appliquée à toutes les requêtes | dernières 24 h, 7 jours… |
 | `FiltreUtilisateur` | Filtre optionnel sur un UPN (vide = tout le monde) | `badra@contoso.com` |
 | `Ordinateur` | Filtre optionnel sur le nom d'une machine | `VM-WEB-01` |
@@ -994,7 +994,7 @@ ssh -i siem-ubuntu-server_key.pem azureuser@135.222.41.42
 
 # Windows
 xfreerdp /u:badra /d:"" /v:20.42.82.42 /smart-sizing
-xfreerdp /u:badra /d:"smartovate.local" /v:20.42.82.42 /smart-sizing
+xfreerdp /u:badra /d:"hakilox.local" /v:20.42.82.42 /smart-sizing
 xfreerdp /u:badra /d:"" \
 /v:20.42.82.42 \
 /smart-sizing \

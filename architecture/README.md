@@ -51,12 +51,12 @@ Rôles et annotations portés sur ce schéma :
 
 Le schéma `assets/architecture_Azure.png` est la seule preuve, dans `/docs`, des ressources Azure listées ci-dessous.
 
-![Vue des ressources Azure : Log Analytics workspace law-smartovate-badra-SIEM, solution SecurityInsights, deux Data Collection Rules (dcr-linux-Security, dcr-windows-Security), deux Azure Workbooks, deux machines virtuelles (siem-ub-serve, siem-ws-serve) avec disque, interface réseau, adresse IP publique, NSG et réseau virtuel, une ressource Bastion et une clé SSH](../assets/architecture_Azure.png)
+![Vue des ressources Azure : Log Analytics workspace law-hakilox-badra-SIEM, solution SecurityInsights, deux Data Collection Rules (dcr-linux-Security, dcr-windows-Security), deux Azure Workbooks, deux machines virtuelles (siem-ub-serve, siem-ws-serve) avec disque, interface réseau, adresse IP publique, NSG et réseau virtuel, une ressource Bastion et une clé SSH](../assets/architecture_Azure.png)
 
 | Type | Nom affiché sur le schéma |
 |---|---|
-| Log Analytics workspace | `law-smartovate-badra-SIEM` |
-| Solution | `SecurityInsights(law-smartovate-badra-siem)` |
+| Log Analytics workspace | `law-hakilox-badra-SIEM` |
+| Solution | `SecurityInsights(law-hakilox-badra-siem)` |
 | Data Collection Rules | `dcr-linux-Security`, `dcr-windows-Security` |
 | Azure Workbooks | deux ressources (identifiants de type GUID) |
 | Machines virtuelles | `siem-ub-serve`, `siem-ws-serve` |

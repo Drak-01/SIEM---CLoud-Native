@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
     Script de simulation multi-événements de sécurité Windows (SecurityEvent)
-    Contexte : Projet SIEM Smartovate Ltd - Tests de règles d'analyse
+    Contexte : Projet SIEM hakilox Ltd - Tests de règles d'analyse
 #>
 
 Write-Host "=== Début de la simulation des événements de sécurité Windows ===" -ForegroundColor Cyan

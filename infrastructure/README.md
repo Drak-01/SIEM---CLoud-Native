@@ -11,14 +11,14 @@ Aucune capture de configuration ni procédure pas à pas n'est présente dans `/
 ## Log Analytics Workspace
 
 - Rôle : point central de stockage et d'analyse des journaux collectés, interrogeable en KQL.
-- Ressource visible sur le schéma des ressources : `law-smartovate-badra-SIEM`.
+- Ressource visible sur le schéma des ressources : `law-hakilox-badra-SIEM`.
 - Le diagramme de cas d'utilisation prévoit : choix de la configuration (région, rétention 90 jours), application des tags de facturation, vérification des paramètres selon les exigences du projet ([UML](../diagramme_uml/README.md)). Ces éléments sont issus de la modélisation.
 - Configuration réalisée (région, rétention, tags) : [Information non disponible dans /docs]
 
 ## Microsoft Sentinel
 
 - Rôle : détection et supervision à partir des données du workspace (Analytics Rules, Watchlists, incidents, alertes). Voir [Détection](../detection/README.md).
-- Solution `SecurityInsights(law-smartovate-badra-siem)` visible sur le schéma des ressources.
+- Solution `SecurityInsights(law-hakilox-badra-siem)` visible sur le schéma des ressources.
 - Procédure d'activation et capture : [Information non disponible dans /docs]
 
 ## Machines virtuelles

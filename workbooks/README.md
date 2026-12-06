@@ -1,4 +1,4 @@
-# Guide technique - Workbook SIEM Smartovate Ltd
+# Guide technique - Workbook SIEM hakilox Ltd
 
 [← Retour à la documentation principale](../README.md)
 
@@ -17,7 +17,7 @@ Ce document explique, requête par requête, ce que fait le classeur Microsoft S
 
 | Paramètre | Rôle | Exemple |
 |---|---|---|
-| `Workspace` | Choisit le Log Analytics Workspace à interroger | `law-smartovate-siem-badra` |
+| `Workspace` | Choisit le Log Analytics Workspace à interroger | `law-hakilox-siem-badra` |
 | `TimeRange` | Fenêtre de temps appliquée à toutes les requêtes | dernières 24h, 7 jours... |
 | `FiltreUtilisateur` | Filtre optionnel sur un UPN (laisser vide = tout le monde) | `badra@contoso.com` |
 | `Ordinateur` | Filtre optionnel sur le nom d'une machine | `VM-WEB-01` |

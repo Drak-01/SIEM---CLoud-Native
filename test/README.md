@@ -19,7 +19,7 @@ ssh -i id_rsa user@ip
 # Windows
 xfreerdp /u:user /d:"" /v:ip /smart-sizing
 
-xfreerdp /u:user /d:"smartovate.local" /v:IP /smart-sizing
+xfreerdp /u:user /d:"hakilox.local" /v:IP /smart-sizing
 
 xfreerdp /u:user /d:"" \
 /v:IP \

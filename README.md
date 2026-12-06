@@ -1,10 +1,10 @@
 # SIEM Cloud-Native avec Azure Monitor et Microsoft Sentinel
 
-Documentation technique du projet Smartovate.
+Documentation technique du projet hakilox.
 
 ## Présentation
 
-Smartovate est une entreprise spécialisée dans le conseil et l'accompagnement de ses clients pour la sécurisation de leurs infrastructures.
+hakilox est une entreprise spécialisée dans le conseil et l'accompagnement de ses clients pour la sécurisation de leurs infrastructures.
 
 Ce projet vise à concevoir, déployer et configurer une solution SIEM (Security Information and Event Management) cloud-native avec Microsoft Azure, en particulier Microsoft Sentinel et Azure Monitor.
 
